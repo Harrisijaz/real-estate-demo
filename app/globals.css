@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Theme colours are registered as real <color> properties so the root element can
+  transition them. Everything that uses a token then changes together over 300ms.
+*/
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #f2f6f5; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --surface-2 { syntax: "<color>"; inherits: true; initial-value: #edf1f1; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #dce5e5; }
+@property --control { syntax: "<color>"; inherits: true; initial-value: #7b8d91; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: #14262a; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #566669; }
+@property --brand { syntax: "<color>"; inherits: true; initial-value: #0b5d63; }
+@property --brand-hover { syntax: "<color>"; inherits: true; initial-value: #084a4f; }
+@property --brand-ink { syntax: "<color>"; inherits: true; initial-value: #0b5d63; }
+@property --brand-soft { syntax: "<color>"; inherits: true; initial-value: #e3f1f2; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #ff8a3d; }
+@property --accent-ink { syntax: "<color>"; inherits: true; initial-value: #ad4600; }
+@property --accent-soft { syntax: "<color>"; inherits: true; initial-value: #fff0e6; }
+@property --danger { syntax: "<color>"; inherits: true; initial-value: #e5484d; }
+@property --danger-ink { syntax: "<color>"; inherits: true; initial-value: #c4262d; }
+@property --danger-soft { syntax: "<color>"; inherits: true; initial-value: #fdecec; }
+@property --success-ink { syntax: "<color>"; inherits: true; initial-value: #16713f; }
+@property --success-soft { syntax: "<color>"; inherits: true; initial-value: #e6f5ec; }
+@property --info-ink { syntax: "<color>"; inherits: true; initial-value: #2456a6; }
+@property --info-soft { syntax: "<color>"; inherits: true; initial-value: #e8f0fc; }
+@property --src-zameen { syntax: "<color>"; inherits: true; initial-value: #008e9a; }
+@property --src-facebook { syntax: "<color>"; inherits: true; initial-value: #3b7dd8; }
+@property --src-whatsapp { syntax: "<color>"; inherits: true; initial-value: #e8732a; }
+@property --src-website { syntax: "<color>"; inherits: true; initial-value: #b8547a; }
+@property --rail { syntax: "<color>"; inherits: true; initial-value: #0a4146; }
+@property --plot-new { syntax: "<color>"; inherits: true; initial-value: #0b5d63; }
+@property --plot-contacted { syntax: "<color>"; inherits: true; initial-value: #2b5fb0; }
+@property --plot-visit { syntax: "<color>"; inherits: true; initial-value: #ff8a3d; }
+@property --plot-closed { syntax: "<color>"; inherits: true; initial-value: #16713f; }
+@property --plot-lost { syntax: "<color>"; inherits: true; initial-value: #cfd9da; }
+
+:root {
+  color-scheme: light;
+  --bg: #f2f6f5;
+  --surface: #ffffff;
+  --surface-2: #edf1f1;
+  --line: #dce5e5;
+  --control: #7b8d91;
+  --fg: #14262a;
+  --muted: #566669;
+  --brand: #0b5d63;
+  --brand-hover: #084a4f;
+  --brand-ink: #0b5d63;
+  --brand-soft: #e3f1f2;
+  --accent: #ff8a3d;
+  --accent-ink: #ad4600;
+  --accent-soft: #fff0e6;
+  --danger: #e5484d;
+  --danger-ink: #c4262d;
+  --danger-soft: #fdecec;
+  --success-ink: #16713f;
+  --success-soft: #e6f5ec;
+  --info-ink: #2456a6;
+  --info-soft: #e8f0fc;
+  --src-zameen: #008e9a;
+  --src-facebook: #3b7dd8;
+  --src-whatsapp: #e8732a;
+  --src-website: #b8547a;
+  --rail: #0a4146;
+  --plot-new: #0b5d63;
+  --plot-contacted: #2b5fb0;
+  --plot-visit: #ff8a3d;
+  --plot-closed: #16713f;
+  --plot-lost: #cfd9da;
+  --shadow-card: 0 1px 2px rgb(11 52 56 / 0.04);
+  --shadow-lift: 0 2px 4px rgb(11 52 56 / 0.06), 0 12px 28px rgb(11 52 56 / 0.1);
+
+  transition-property:
+    --bg, --surface, --surface-2, --line, --control, --fg, --muted, --brand, --brand-hover,
+    --brand-ink, --brand-soft, --accent, --accent-ink, --accent-soft, --danger, --danger-ink,
+    --danger-soft, --success-ink, --success-soft, --info-ink, --info-soft, --src-zameen,
+    --src-facebook, --src-whatsapp, --src-website, --rail, --plot-new, --plot-contacted,
+    --plot-visit, --plot-closed, --plot-lost;
+  transition-duration: 300ms;
+  transition-timing-function: ease;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0b1416;
+  --surface: #111b1d;
+  --surface-2: #18272b;
+  --line: #24363a;
+  --control: #5f767b;
+  --fg: #e8f0f0;
+  --muted: #9bb0b3;
+  --brand: #14797f;
+  --brand-hover: #116a70;
+  --brand-ink: #5bc4cc;
+  --brand-soft: #12302f;
+  --accent: #ff9149;
+  --accent-ink: #ff9d5c;
+  --accent-soft: #2e2118;
+  --danger: #e5484d;
+  --danger-ink: #ff8a8e;
+  --danger-soft: #321a1c;
+  --success-ink: #5fd08f;
+  --success-soft: #122b1e;
+  --info-ink: #8fb6f5;
+  --info-soft: #17263c;
+  --src-zameen: #2ba3ac;
+  --src-facebook: #5b8fe0;
+  --src-whatsapp: #e0722e;
+  --src-website: #c9648c;
+  --rail: #0e1b1e;
+  --plot-new: #14797f;
+  --plot-contacted: #3263b4;
+  --plot-visit: #ff9149;
+  --plot-closed: #1c7a48;
+  --plot-lost: #34474b;
+  --shadow-card: none;
+  --shadow-lift: none;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-soft: var(--danger-soft);
+  --color-success-ink: var(--success-ink);
+  --color-success-soft: var(--success-soft);
+  --color-info-ink: var(--info-ink);
+  --color-info-soft: var(--info-soft);
+  --color-rail: var(--rail);
+  --color-plot-new: var(--plot-new);
+  --color-plot-contacted: var(--plot-contacted);
+  --color-plot-visit: var(--plot-visit);
+  --color-plot-closed: var(--plot-closed);
+  --color-plot-lost: var(--plot-lost);
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --animate-late: late-pulse 1.8s ease-out infinite;
+}
+
+@keyframes late-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 60%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 7px transparent; }
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  button, select, [role="checkbox"] { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--brand-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  /* Hover lift only where a real pointer exists. */
+  .lift { transition: transform 180ms ease, box-shadow 180ms ease; }
+  @media (hover: hover) and (min-width: 1024px) {
+    .lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+  }
+  /* The teal rail re-points the neutral tokens, so shared controls just work on it. */
+  .rail {
+    --fg: #ffffff;
+    --muted: #bcd3d5;
+    --surface-2: #17555b;
+    --line: #22595f;
+    --brand-ink: #ffffff;
+    --accent-soft: #17555b;
+    --accent-ink: #ffb07c;
+    background: var(--rail);
+    color: var(--fg);
+  }
+  .dark .rail {
+    --muted: #9bb0b3;
+    --surface-2: #1a2c30;
+    --line: #24363a;
+    --accent-soft: #2e2118;
+  }
+
+  /* Society map: blocks of plots with dashed road lines between them. */
+  /* Clipped so roads only run between blocks; the margin leaves room for focus rings. */
+  .map-roads { display: grid; gap: 28px; overflow: clip; overflow-clip-margin: 8px; }
+  .map-block { position: relative; }
+  .map-block::before,
+  .map-block::after { content: ""; position: absolute; pointer-events: none; }
+  .map-block::before { top: 0; bottom: 0; right: -14px; border-right: 2px dashed var(--line); }
+  .map-block::after { left: 0; right: 0; bottom: -14px; border-bottom: 2px dashed var(--line); }
+  .map-plots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 46px);
+    grid-auto-flow: dense;
+    gap: 3px;
+  }
+
+  .scroll-row { scrollbar-width: none; }
+  .scroll-row::-webkit-scrollbar { display: none; }
+
+  .sheet {
+    margin: auto;
+    padding: 0;
+    color: var(--fg);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+    transition: opacity 180ms ease, transform 180ms ease, overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+  .sheet[open] { opacity: 1; transform: none; }
+  .sheet::backdrop {
+    background: rgb(4 14 16 / 0);
+    transition: background 180ms ease, overlay 180ms allow-discrete, display 180ms allow-discrete;
+  }
+  .sheet[open]::backdrop { background: rgb(4 14 16 / 0.55); }
+  @starting-style {
+    .sheet[open] { opacity: 0; transform: translateY(16px) scale(0.98); }
+    .sheet[open]::backdrop { background: rgb(4 14 16 / 0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
